@@ -1,0 +1,20 @@
+proxies:
+  - name: "肖杰，智强共用"
+    type: vless
+    server: 8.213.228.80
+    port: 443
+    uuid: 5ac7c41d-a579-4136-9fad-dfcaf055e58f
+    tls: true
+    servername: aod.itunes.apple.com
+    udp: true
+
+proxy-groups:
+  - name: "AUTO"
+    type: select
+    proxies:
+      - "肖杰，智强共用"
+      - DIRECT
+
+rules:
+  - GEOIP,CN,DIRECT
+  - MATCH,AUTO
